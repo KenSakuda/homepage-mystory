@@ -2,17 +2,19 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(125, 204, 204, 1);
-  color: #fff;
+  background: var(--color-button-primary);
+  color: var(--color-text-unpainted);
   padding: 12px 18px;
   border-radius: 8px;
   font-size: 0.95rem;
   text-align: center;
-  transition: background 0.3s, transform 0.3s;
+  transition:
+    background 0.3s,
+    transform 0.3s;
   text-decoration: none;
 }
+
 .fixedButton:hover {
-  background: #5bc2dc;
   transform: translateY(-2px);
 }
 .fixedButton img {
@@ -34,8 +36,8 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: rgba(125, 204, 204, 1);
-  color: #fff;
+  background: var(--color-button-primary);
+  color: var(--color-text-unpainted);
   padding: 12px 8px;
   margin: 0 5px;
   border-radius: 8px;
@@ -55,7 +57,7 @@
     left: 0;
     top: 88%;
     width: 100%;
-    background: #fff;
+    background: var(--color-text-unpainted);
     justify-content: space-around;
     flex-direction: inherit;
     padding: 0.5rem;

@@ -58,7 +58,6 @@ export default function DocumentPage() {
                   />
                 ))}
               </div>
-              <figcaption>会社紹介資料（PDF・全4ページ）</figcaption>
             </figure>
             <p className={styles.lead}>
               経営戦略と人事制度をつなぎ、分析を意思決定と行動に変える。

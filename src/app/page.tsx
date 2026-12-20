@@ -502,17 +502,12 @@ export default async function Page() {
           />
           <div className={styles.heroShade} aria-hidden="true" />
           <div className={styles.heroContent}>
-            <h1 id="hero-title">
-              <span>データから、</span>
-              <span>
-                人と事業の未来を<em>設計する。</em>
-              </span>
-            </h1>
+            <h1 id="hero-title">データから 人と事業の未来を設計する。</h1>
             <p className={styles.heroLead}>
               経営戦略と人事制度をつなぎ、分析を意思決定と行動に変える。
             </p>
             <p className={styles.heroSub}>
-              MyStoryは、データサイエンス・経済学・財務分析を基盤に、企業の人事戦略、人材育成、データ利活用を支援するコンサルティング会社です。
+              MyStoryはデータサイエンス・経済学・財務分析を基盤に、企業の人事戦略や人材育成、データ利活用を支援するコンサルティング会社です。
             </p>
             <div className={styles.heroActions}>
               <ArrowLink href="/contact" className={styles.primary}>
@@ -562,7 +557,7 @@ export default async function Page() {
       <section id="ai-era" className={`${styles.section} ${styles.soft}`}>
         <div className={styles.container}>
           <SectionHeading
-            label="AI時代の課題"
+            label="生成AI時代の課題"
             title="分析ができることと、正しく判断できることは違う。"
             description="生成AIは分析や調査を効率化します。一方、データの背景や事業の仕組みへの理解を欠いたままでは、便利なツールが誤った意思決定を加速させることもあります。"
           />
@@ -631,7 +626,7 @@ export default async function Page() {
                 </ArrowLink>
               </div>
               <div className={styles.bridge}>
-                <span>財務・経営データ</span>
+                <span>財務・経営情報</span>
                 <span>人事データ</span>
                 <div className={styles.bridgeDown}>↓</div>
                 <strong>事業戦略 × 人材戦略</strong>

@@ -169,18 +169,15 @@
 }
 .heroContent h1 {
   max-width: 850px;
-  font-size: clamp(37px, 3.65vw, 62px);
+  font-size: clamp(45px, 3.65vw, 62px);
   font-weight: 750;
   line-height: 1.28;
   letter-spacing: 0.015em;
   margin: 0 0 clamp(22px, 2.4vw, 34px);
+  color: #ffab54;
 }
 .heroContent h1 span {
   display: block;
-}
-.heroContent h1 em {
-  color: #ffab54;
-  font-style: normal;
 }
 .heroLead {
   max-width: 710px;
