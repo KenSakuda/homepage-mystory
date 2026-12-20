@@ -1,461 +1,275 @@
 .header {
   position: relative;
   z-index: 1000;
-  width: 100%;
   background: #fff;
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e0e3e1;
+  color: #20292d;
 }
-
-/* --- 上部バー（PCのみ） --- */
 .topBar {
-  width: 100%;
-  background: #f8f8f8;
-  padding: 0.5rem clamp(2rem, 8vw, 12rem);
+  background: #f7f7f4;
+  border-bottom: 1px solid #e9eae7;
+}
+.topInner {
+  width: min(1280px, calc(100% - 56px));
+  margin: auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 2rem;
-  font-size: 0.9rem;
+  gap: 18px;
+  padding: 5px 0;
+  font-size: 0.75rem;
+  color: #626c70;
 }
-
-.topLinks {
+.topInner nav {
   display: flex;
-  align-items: center;
-  gap: 1rem;
-  white-space: nowrap;
+  gap: 24px;
 }
-
-.topLinks a {
-  color: #333;
-  text-decoration: none;
+.topInner a:hover {
+  color: #a64c00;
 }
-
-.topLinks a:hover {
-  text-decoration: underline;
-}
-
-.topContact {
-  font-weight: bold;
-  color: #333;
-  white-space: nowrap;
-}
-
-/* --- ロゴとナビゲーション（PC） --- */
 .logoNav {
-  position: relative;
-  width: 100%;
-  padding: 1rem clamp(2rem, 8vw, 12rem);
+  width: min(1280px, calc(100% - 56px));
+  margin: auto;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 2rem;
+  justify-content: space-between;
+  gap: clamp(14px, 2vw, 30px);
+  min-height: 78px;
 }
-
 .logo {
   display: inline-flex;
-  align-items: center;
   flex-shrink: 0;
+  align-items: center;
 }
-
 .logo img {
   width: auto;
   height: 40px;
+  max-width: 168px;
   object-fit: contain;
 }
-
-/* --- PCナビ --- */
 .mainNav {
   flex: 1;
   display: flex;
   justify-content: flex-end;
-  min-width: 0;
 }
-
 .navList {
   display: flex;
   align-items: center;
-  gap: clamp(1.2rem, 2.2vw, 2.5rem);
+  gap: clamp(14px, 2vw, 28px);
   list-style: none;
   margin: 0;
   padding: 0;
 }
-
 .navItem {
   position: relative;
 }
-
-.navTrigger,
-.navItem > a {
-  position: relative;
+.navTrigger {
   display: inline-flex;
+  gap: 5px;
   align-items: center;
-  color: #222;
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.5;
-  text-decoration: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
   cursor: pointer;
-  padding: 0.4rem 0;
+  font: inherit;
+  font-size: clamp(0.8rem, 1.05vw, 0.96rem);
+  font-weight: 750;
   white-space: nowrap;
+  padding: 22px 0;
 }
-
-.navTrigger::after,
-.navItem > a::after {
-  content: "";
+.navTrigger:hover,
+.navTrigger[aria-expanded="true"] {
+  color: #a64c00;
+}
+.serviceDropdown,
+.simpleDropdown {
   position: absolute;
-  left: 0;
-  bottom: -0.15rem;
-  width: 100%;
-  height: 2px;
-  background: #ff9000;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.25s ease;
+  top: calc(100% - 2px);
+  background: #fff;
+  border: 1px solid #dcdfdc;
+  border-top: 3px solid #ff8c00;
+  padding: 22px;
+  z-index: 1010;
+  box-shadow: 0 16px 36px #18292c14;
 }
-
-.navItem:hover .navTrigger::after,
-.navItem:hover > a::after {
-  transform: scaleX(1);
-}
-
-/* --- 共通ドロップダウン --- */
-.dropdownMenu {
-  position: absolute;
-  top: calc(100% + 16px);
-  left: 50%;
-  display: block;
-  min-width: 260px;
-  padding: 0.8rem;
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(255, 144, 0, 0.18);
-  border-radius: 18px;
-  box-shadow: 0 18px 45px rgba(20, 35, 65, 0.16);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateX(-50%) translateY(8px);
-  transition:
-    opacity 0.2s ease,
-    visibility 0.2s ease,
-    transform 0.2s ease;
-  z-index: 2000;
-}
-
-.dropdownMenu::before {
-  content: "";
-  position: absolute;
-  top: -18px;
-  left: 0;
-  width: 100%;
-  height: 18px;
-}
-
-.navItem:hover .dropdownMenu {
-  opacity: 1;
-  visibility: visible;
-  transform: translateX(-50%) translateY(0);
-}
-
-/* --- 通常ドロップダウン --- */
-.simpleDropdownList {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.simpleDropdownList li + li {
-  margin-top: 0.35rem;
-}
-
-.simpleDropdownList a {
-  display: block;
-  width: 100%;
-  padding: 0.75rem 0.9rem;
-  color: #222;
-  font-size: 0.95rem;
-  font-weight: 700;
-  line-height: 1.5;
-  text-decoration: none;
-  border-radius: 12px;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
-}
-
-.simpleDropdownList a:hover {
-  color: #ff9000;
-  background: #fff5e8;
-}
-
-/* --- サービス用ドロップダウン --- */
 .serviceDropdown {
-  width: min(760px, calc(100vw - 48px));
-  max-height: calc(100vh - 150px);
-  overflow-y: auto;
-  padding: 0.9rem;
+  left: clamp(-340px, -19vw, -180px);
+  width: min(870px, calc(100vw - 56px));
+  max-height: calc(100vh - 120px);
+  overflow: auto;
 }
-
-.serviceHeader {
-  margin-bottom: 0.8rem;
-}
-
-.serviceListLink {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  width: 100%;
-  padding: 0.85rem 1rem;
-  color: #222;
-  font-size: 0.95rem;
-  font-weight: 700;
-  text-decoration: none;
-  border: 1px solid rgba(255, 144, 0, 0.25);
-  border-radius: 14px;
-  background: linear-gradient(135deg, #fff8ef 0%, #ffffff 100%);
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.serviceListLink:hover {
-  color: #ff9000;
-  border-color: rgba(255, 144, 0, 0.45);
-  transform: translateY(-1px);
-}
-
 .serviceGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
+  gap: 20px 34px;
 }
-
-.serviceGroup {
-  display: grid;
-  grid-template-columns: 42px minmax(0, 1fr);
-  gap: 0.75rem;
-  align-items: flex-start;
-  padding: 0.9rem;
-  border-radius: 16px;
-  background: #fff;
-  border: 1px solid #f1f1f1;
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.serviceGroup:hover {
-  background: #fffaf3;
-  border-color: rgba(255, 144, 0, 0.25);
-  transform: translateY(-1px);
-  box-shadow: 0 10px 28px rgba(20, 35, 65, 0.08);
-}
-
-.serviceGroupIcon {
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  color: #ff9000;
-  font-size: 0.9rem;
-  font-weight: 800;
-  background: #fff3e2;
-  border: 1px solid rgba(255, 144, 0, 0.25);
-  border-radius: 12px;
-  flex-shrink: 0;
-}
-
-.serviceGroupBody {
-  min-width: 0;
-}
-
 .serviceGroupTitle {
-  margin: 0 0 0.35rem;
-  color: #1f2937;
-  font-size: 0.98rem;
+  display: flex;
+  justify-content: space-between;
   font-weight: 800;
-  line-height: 1.45;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 8px;
 }
-
 .serviceGroup ul {
+  list-style: none;
+  margin: 7px 0 0;
+  padding: 0;
+}
+.serviceGroup li a,
+.simpleDropdown a {
+  display: block;
+  font-size: 0.85rem;
+  padding: 8px 0;
+  line-height: 1.5;
+  color: #414d50;
+}
+.serviceGroup li a:hover,
+.simpleDropdown a:hover,
+.serviceGroupTitle:hover {
+  color: #a64c00;
+}
+.simpleDropdown {
+  min-width: 225px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 20px;
+}
+.simpleDropdown ul {
   list-style: none;
   margin: 0;
   padding: 0;
 }
-
-.serviceGroup li + li {
-  margin-top: 0.15rem;
-}
-
-.serviceGroup a {
-  display: inline;
-  color: #4b5563;
-  font-size: 0.86rem;
-  font-weight: 500;
-  line-height: 1.55;
-  text-decoration: none;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-  transition: color 0.2s ease;
-}
-
-.serviceGroup a:hover {
-  color: #ff9000;
-}
-
-/* --- ハンバーガー（スマホのみ） --- */
-.hamburger {
-  display: none;
-}
-
-.hamburgerButton {
-  font-size: 2rem;
-  background: none;
-  border: none;
-  color: #333;
-  cursor: pointer;
-}
-
-/* === モバイルメニュー === */
-.mobileMenu {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: #fff;
-  overflow-y: auto;
-  z-index: 2000;
-  padding: 60px 20px 100px;
-}
-
-.mobileLogo {
+.desktopActions {
   display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.docButton,
+.contactButton {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  margin-bottom: 30px;
+  padding: 11px 16px;
+  min-height: 45px;
+  white-space: nowrap;
+  font-size: 0.82rem;
+  line-height: 1.25;
+  font-weight: 800;
+  border-radius: 3px;
 }
-
-.mobileNav {
-  list-style: none;
-  padding: 0;
+.docButton {
+  border: 1px solid #b6bfc0;
 }
-
-.mobileNav li {
-  border-bottom: 1px solid #ddd;
-  padding: 1rem 0;
+.contactButton {
+  background: #ff8c00;
+  color: #20292d;
+  border: 1px solid #ff8c00;
 }
-
-.mobileNav li a {
-  color: #333;
-  text-decoration: none;
-  font-size: 1.2rem;
-  display: block;
+.docButton:hover {
+  border-color: #a64c00;
+  color: #a64c00;
 }
-
-.mobileNav details summary {
-  font-size: 1.2rem;
-  font-weight: bold;
-  cursor: pointer;
-  position: relative;
+.contactButton:hover {
+  background: #ffc06b;
 }
-
-.mobileNav details summary::after {
-  content: "+";
-  position: absolute;
-  right: 0;
-}
-
-.mobileNav details[open] summary::after {
-  content: "-";
-}
-
-.mobileNav details ul {
-  margin-top: 0.5rem;
-  padding-left: 1rem;
-}
-
-.mobileBottomLinks {
-  text-align: center;
-  margin-top: 2rem;
-}
-
-.mobileBottomLinks a {
-  display: block;
-  margin-bottom: 10px;
-  font-size: 1.1rem;
-}
-
-.hamburgerFixedButton {
+.hamburger,
+.mobileMenu {
   display: none;
-  background-color: #ff9000;
-  border: none;
-  padding: 14px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-  position: fixed;
-  bottom: 100px;
-  right: 20px;
-  z-index: 3000;
-  cursor: pointer;
 }
-
-/* === レスポンシブ === */
-@media (max-width: 1180px) {
-  .topBar {
-    padding-inline: 2rem;
-  }
-
-  .logoNav {
-    padding-inline: 2rem;
-  }
-
-  .navList {
-    gap: 1.3rem;
-  }
-
-  .navTrigger,
-  .navItem > a {
-    font-size: 0.95rem;
-  }
-
-  .serviceDropdown {
-    width: min(680px, calc(100vw - 40px));
-  }
+.header :is(a, button, summary):focus-visible {
+  outline: 3px solid #ae5700;
+  outline-offset: 3px;
 }
-
-@media (max-width: 960px) {
-  .serviceGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .serviceDropdown {
-    width: min(520px, calc(100vw - 40px));
-  }
-}
-
-@media (max-width: 768px) {
-  .mainNav {
+@media (max-width: 1000px) {
+  .topBar,
+  .mainNav,
+  .desktopActions {
     display: none;
   }
-
-  .topBar {
-    display: none;
-  }
-
   .logoNav {
-    padding: 0.8rem 1.25rem;
+    min-height: 65px;
+    width: calc(100% - 36px);
   }
-
   .hamburger {
     display: block;
-    position: fixed;
-    bottom: 110px;
-    right: 20px;
-    z-index: 2100;
   }
-
-  .hamburgerFixedButton {
+  .hamburgerButton {
+    background: white;
+    border: 1px solid #d5d9d8;
+    color: #20292d;
+    width: 43px;
+    height: 43px;
+    border-radius: 3px;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .mobileMenu {
     display: block;
+    position: fixed;
+    inset: 65px 0 0;
+    background: #fff;
+    overflow-y: auto;
+    padding: 24px 22px 100px;
+    z-index: 1005;
+    overscroll-behavior: contain;
+  }
+  .mobileLabel {
+    color: #986000;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    margin: 25px 0 10px;
+    font-weight: 800;
+  }
+  .mobileLead {
+    font-size: 1.08rem;
+    font-weight: 800;
+    display: block;
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+  }
+  .mobileMenu details {
+    border-bottom: 1px solid #ddd;
+    padding: 13px 0;
+  }
+  .mobileMenu summary {
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 750;
+    list-style: none;
+  }
+  .mobileMenu summary::-webkit-details-marker {
+    display: none;
+  }
+  .mobileMenu summary::after {
+    content: "+";
+  }
+  .mobileMenu details[open] summary::after {
+    content: "−";
+  }
+  .mobileMenu ul {
+    list-style: none;
+    margin: 8px 0;
+    padding: 0 0 0 14px;
+  }
+  .mobileMenu li a {
+    display: block;
+    padding: 9px 0;
+    font-size: 0.9rem;
+    color: #414d50;
+  }
+  .mobileActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+  }
+  .mobileActions a {
+    flex: 1;
   }
 }

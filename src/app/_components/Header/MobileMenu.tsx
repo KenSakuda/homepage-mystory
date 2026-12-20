@@ -1,181 +1,70 @@
 "use client";
-
 import Link from "next/link";
-import Image from "next/image";
+import {
+  corporateLinks,
+  insightLinks,
+  serviceGroups,
+  strengthLinks,
+} from "@/app/_libs/renewal-navigation";
 import styles from "./index.module.css";
-
-type Props = {
-  setOpen: (open: boolean) => void;
-};
-
+type Props = { setOpen: (open: boolean) => void };
 export default function MobileMenu({ setOpen }: Props) {
+  const close = () => setOpen(false);
   return (
-    <div className={styles.mobileMenu}>
-      <Link
-        href="/"
-        onClick={() => setOpen(false)}
-        className={styles.mobileLogo}
-      >
-        <Image src="/logo_mystory.jpg" alt="MyStory" width={180} height={40} />
+    <nav
+      className={styles.mobileMenu}
+      aria-label="モバイルナビゲーション"
+      id="mobile-navigation"
+    >
+      <Link href="/#challenges" className={styles.mobileLead} onClick={close}>
+        課題から探す →
       </Link>
-      <ul className={styles.mobileNav}>
-        <li>
-          <details>
-            <summary>サービス</summary>
-            <ul>
-              <li>
-                <Link
-                  href="/analytics/consulting"
-                  onClick={() => setOpen(false)}
-                >
-                  受託分析・データ利活用支援
+      <p className={styles.mobileLabel}>事業・サービス</p>
+      {serviceGroups.map((group) => (
+        <details key={group.href}>
+          <summary>{group.title}</summary>
+          <ul>
+            <li>
+              <Link href={group.href} onClick={close}>
+                事業概要 →
+              </Link>
+            </li>
+            {group.links.map((item, i) => (
+              <li key={item.href + i}>
+                <Link href={item.href} onClick={close}>
+                  {item.title}
                 </Link>
               </li>
-              <li>
-                <Link href="/analytics/tools" onClick={() => setOpen(false)}>
-                  データ分析ツールの提供
+            ))}
+          </ul>
+        </details>
+      ))}
+      {[
+        { title: "強み・事例", links: strengthLinks },
+        { title: "知見・資料", links: insightLinks },
+        { title: "企業情報", links: corporateLinks },
+      ].map((group) => (
+        <details key={group.title}>
+          <summary>{group.title}</summary>
+          <ul>
+            {group.links.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} onClick={close}>
+                  {item.title}
                 </Link>
               </li>
-              <li>
-                <Link href="/analytics/pricing" onClick={() => setOpen(false)}>
-                  プライシングサービス
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/analytics/share-prediction"
-                  onClick={() => setOpen(false)}
-                >
-                  マーケットシェア推定サービス
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/analytics/people-analytics"
-                  onClick={() => setOpen(false)}
-                >
-                  ピープルアナリティクスサービス
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/analytics/image-recognition"
-                  onClick={() => setOpen(false)}
-                >
-                  画像・動画認識サービス
-                </Link>
-              </li>
-              <li>
-                <Link href="/analytics/ai-agent" onClick={() => setOpen(false)}>
-                  AIエージェントの開発
-                </Link>
-              </li>
-              <li>
-                <Link href="/hr-consulting" onClick={() => setOpen(false)}>
-                  人事・組織領域に関するコンサルティング
-                </Link>
-              </li>
-              <li>
-                <Link href="/media" onClick={() => setOpen(false)}>
-                  スポーツニュースサイト『Deep Sports』の運営
-                </Link>
-              </li>
-              <li>
-                <Link href="/healthcare" onClick={() => setOpen(false)}>
-                  ヘルスケア関連アプリ『Story Fit』
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/blockchain/passport"
-                  onClick={() => setOpen(false)}
-                >
-                  Battery Passport対応支援
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/blockchain/decision-intelligence"
-                  onClick={() => setOpen(false)}
-                >
-                  クラウドソーシング予測による意思決定支援
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/blockchain/membership-nft"
-                  onClick={() => setOpen(false)}
-                >
-                  会員証NFT・デジタル会員権 開発
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/blockchain/dao-governance"
-                  onClick={() => setOpen(false)}
-                >
-                  DAO/コミュニティ運営基盤 構築
-                </Link>
-              </li>
-            </ul>
-          </details>
-        </li>
-        <li>
-          <details>
-            <summary>MyStoryの特徴・実績</summary>
-            <ul>
-              <li>
-                <Link href="/strength" onClick={() => setOpen(false)}>
-                  MyStoryの強み
-                </Link>
-              </li>
-              <li>
-                <Link href="/case-studies" onClick={() => setOpen(false)}>
-                  分析事例集
-                </Link>
-              </li>
-            </ul>
-          </details>
-        </li>
-        <li>
-          <Link href="/movie" onClick={() => setOpen(false)}>
-            動画コンテンツ
-          </Link>
-        </li>
-        <li>
-          <details>
-            <summary>公開データ・資料</summary>
-            <ul>
-              <li>
-                <Link href="/whitepaper" onClick={() => setOpen(false)}>
-                  お役立ち資料
-                </Link>
-              </li>
-              <li>
-                <Link href="/analytics-data" onClick={() => setOpen(false)}>
-                  分析データ
-                </Link>
-              </li>
-            </ul>
-          </details>
-        </li>
-        <li>
-          <Link href="/column" onClick={() => setOpen(false)}>
-            コラム
-          </Link>
-        </li>
-        <li className={styles.mobileBottomLinks}>
-          <Link href="/recruit" onClick={() => setOpen(false)}>
-            採用情報
-          </Link>
-          <Link href="/news" onClick={() => setOpen(false)}>
-            お知らせ
-          </Link>
-          <Link href="/company" onClick={() => setOpen(false)}>
-            会社概要
-          </Link>
-        </li>
-      </ul>
-    </div>
+            ))}
+          </ul>
+        </details>
+      ))}
+      <div className={styles.mobileActions}>
+        <Link href="/document" className={styles.docButton} onClick={close}>
+          会社紹介資料
+        </Link>
+        <Link href="/contact" className={styles.contactButton} onClick={close}>
+          ご相談
+        </Link>
+      </div>
+    </nav>
   );
 }

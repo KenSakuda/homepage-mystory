@@ -1,31 +1,74 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import {
+  corporateLinks,
+  insightLinks,
+  serviceGroups,
+  strengthLinks,
+} from "@/app/_libs/renewal-navigation";
 import styles from "./index.module.css";
 import HamburgerButton from "./HamburgerButton";
 import MobileMenu from "./MobileMenu";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [openPanel, setOpenPanel] = useState<string | null>(null);
+  useEffect(() => {
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpenPanel(null);
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener("keydown", close);
+    return () => document.removeEventListener("keydown", close);
+  }, []);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const resize = () => {
+      if (window.innerWidth > 1000) setMenuOpen(false);
+    };
+    window.addEventListener("resize", resize);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("resize", resize);
+    };
+  }, [menuOpen]);
 
+  const toggle = (id: string) =>
+    setOpenPanel((previous) => (previous === id ? null : id));
   return (
-    <header className={styles.header}>
+    <header
+      className={styles.header}
+      onMouseLeave={() => setOpenPanel(null)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget))
+          setOpenPanel(null);
+      }}
+    >
       <div className={styles.topBar}>
-        <div className={styles.topLinks}>
-          <Link href="/recruit">採用情報</Link>
-          <Link href="/news">お知らせ</Link>
-          <Link href="/company">会社概要</Link>
-        </div>
-
-        <div className={styles.topContact}>
-          問い合わせ: contact@b-mystory.com
+        <div className={styles.topInner}>
+          <span>株式会社MyStory</span>
+          <nav aria-label="企業情報">
+            {corporateLinks.map((item) => (
+              <Link href={item.href} key={item.href}>
+                {item.title}
+              </Link>
+            ))}
+          </nav>
         </div>
       </div>
-
       <div className={styles.logoNav}>
-        <Link href="/" className={styles.logo}>
+        <Link
+          href="/"
+          className={styles.logo}
+          onClick={() => setOpenPanel(null)}
+        >
           <Image
             src="/logo_mystory.jpg"
             alt="MyStory"
@@ -34,191 +77,109 @@ export default function Header() {
             priority
           />
         </Link>
-
-        <nav className={styles.mainNav}>
+        <nav className={styles.mainNav} aria-label="グローバルナビゲーション">
           <ul className={styles.navList}>
             <li className={styles.navItem}>
-              <span className={styles.navTrigger}>サービス</span>
-
+              <button
+                type="button"
+                className={styles.navTrigger}
+                aria-expanded={openPanel === "services"}
+                aria-controls="desktop-services"
+                onClick={() => toggle("services")}
+                onMouseEnter={() => setOpenPanel("services")}
+              >
+                事業・サービス <span aria-hidden="true">⌄</span>
+              </button>
               <div
-                className={`${styles.dropdownMenu} ${styles.serviceDropdown}`}
+                id="desktop-services"
+                hidden={openPanel !== "services"}
+                className={styles.serviceDropdown}
               >
                 <div className={styles.serviceGrid}>
-                  <div className={styles.serviceGroup}>
-                    <div className={styles.serviceGroupIcon}>D</div>
-                    <div className={styles.serviceGroupBody}>
-                      <p className={styles.serviceGroupTitle}>
-                        データ分析コンサルティング事業
-                      </p>
+                  {serviceGroups.map((group) => (
+                    <section key={group.href} className={styles.serviceGroup}>
+                      <Link
+                        href={group.href}
+                        onClick={() => setOpenPanel(null)}
+                        className={styles.serviceGroupTitle}
+                      >
+                        {group.title} <span aria-hidden="true">→</span>
+                      </Link>
                       <ul>
-                        <li>
-                          <Link href="/analytics/consulting">
-                            受託分析・データ利活用支援
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/analytics/tools">
-                            データ分析ツールの提供
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/analytics/pricing">
-                            プライシングサービス
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/analytics/share-prediction">
-                            マーケットシェア推定サービス
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/analytics/people-analytics">
-                            ピープルアナリティクスサービス
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/analytics/image-recognition">
-                            画像・動画認識サービス
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/analytics/ai-agent">
-                            AIエージェントの開発
-                          </Link>
-                        </li>
+                        {group.links.map((item, i) => (
+                          <li key={item.href + i}>
+                            <Link
+                              href={item.href}
+                              onClick={() => setOpenPanel(null)}
+                            >
+                              {item.title}
+                            </Link>
+                          </li>
+                        ))}
                       </ul>
-                    </div>
-                  </div>
-
-                  <div className={styles.serviceGroup}>
-                    <div className={styles.serviceGroupIcon}>H</div>
-                    <div className={styles.serviceGroupBody}>
-                      <p className={styles.serviceGroupTitle}>
-                        人事コンサルティング事業
-                      </p>
-                      <ul>
-                        <li>
-                          <Link href="/hr-consulting">
-                            人事・組織領域に関するコンサルティング
-                          </Link>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div className={styles.serviceGroup}>
-                    <div className={styles.serviceGroupIcon}>M</div>
-                    <div className={styles.serviceGroupBody}>
-                      <p className={styles.serviceGroupTitle}>
-                        デジタルメディア事業
-                      </p>
-                      <ul>
-                        <li>
-                          <Link href="/media">
-                            スポーツニュースサイト『Deep Sports』
-                          </Link>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div className={styles.serviceGroup}>
-                    <div className={styles.serviceGroupIcon}>F</div>
-                    <div className={styles.serviceGroupBody}>
-                      <p className={styles.serviceGroupTitle}>ヘルスケア事業</p>
-                      <ul>
-                        <li>
-                          <Link href="/healthcare">
-                            ヘルスケア関連アプリ『Story Fit』
-                          </Link>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div className={styles.serviceGroup}>
-                    <div className={styles.serviceGroupIcon}>B</div>
-                    <div className={styles.serviceGroupBody}>
-                      <p className={styles.serviceGroupTitle}>
-                        ブロックチェーン事業
-                      </p>
-                      <ul>
-                        <li>
-                          <Link href="/blockchain/passport">
-                            Battery Passport対応支援
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/blockchain/decision-intelligence">
-                            クラウドソーシング予測による意思決定支援
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/blockchain/membership-nft">
-                            会員証NFT・デジタル会員権 開発
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/blockchain/dao-governance">
-                            DAO/コミュニティ運営基盤 構築
-                          </Link>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
+                    </section>
+                  ))}
                 </div>
               </div>
             </li>
-
             <li className={styles.navItem}>
-              <span className={styles.navTrigger}>MyStoryの特徴・実績</span>
-
-              <div className={styles.dropdownMenu}>
-                <ul className={styles.simpleDropdownList}>
-                  <li>
-                    <Link href="/strength">MyStoryの強み</Link>
-                  </li>
-                  <li>
-                    <Link href="/case-studies">分析事例集</Link>
-                  </li>
-                </ul>
-              </div>
-            </li>
-
-            <li className={styles.navItem}>
-              <Link href="/movie" className={styles.navTrigger}>
-                動画コンテンツ
+              <Link
+                className={styles.navTrigger}
+                href="/#challenges"
+                onMouseEnter={() => setOpenPanel(null)}
+              >
+                課題から探す
               </Link>
             </li>
-
-            <li className={styles.navItem}>
-              <span className={styles.navTrigger}>公開データ・資料</span>
-
-              <div className={styles.dropdownMenu}>
-                <ul className={styles.simpleDropdownList}>
-                  <li>
-                    <Link href="/whitepaper">お役立ち資料</Link>
-                  </li>
-                  <li>
-                    <Link href="/analytics-data">分析データ</Link>
-                  </li>
-                </ul>
-              </div>
-            </li>
-
-            <li className={styles.navItem}>
-              <Link href="/column" className={styles.navTrigger}>
-                コラム
-              </Link>
-            </li>
+            {[
+              { id: "strength", title: "強み・事例", links: strengthLinks },
+              { id: "insights", title: "知見・資料", links: insightLinks },
+            ].map((group) => (
+              <li className={styles.navItem} key={group.id}>
+                <button
+                  type="button"
+                  className={styles.navTrigger}
+                  aria-expanded={openPanel === group.id}
+                  aria-controls={`desktop-${group.id}`}
+                  onClick={() => toggle(group.id)}
+                  onMouseEnter={() => setOpenPanel(group.id)}
+                >
+                  {group.title} <span aria-hidden="true">⌄</span>
+                </button>
+                <div
+                  className={styles.simpleDropdown}
+                  hidden={openPanel !== group.id}
+                  id={`desktop-${group.id}`}
+                >
+                  <ul>
+                    {group.links.map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          onClick={() => setOpenPanel(null)}
+                        >
+                          {item.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
           </ul>
         </nav>
-
+        <div className={styles.desktopActions}>
+          <Link href="/document" className={styles.docButton}>
+            会社紹介資料
+          </Link>
+          <Link href="/contact" className={styles.contactButton}>
+            ご相談
+          </Link>
+        </div>
         <div className={styles.hamburger}>
           <HamburgerButton open={menuOpen} setOpen={setMenuOpen} />
         </div>
       </div>
-
       {menuOpen && <MobileMenu setOpen={setMenuOpen} />}
     </header>
   );
