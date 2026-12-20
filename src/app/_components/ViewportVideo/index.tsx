@@ -87,7 +87,7 @@ export default function ViewportVideo({ className }: { className?: string }) {
       poster="/renewal/philosophy-poster.jpg"
       aria-label="MyStoryのコンセプトムービー（36秒、音楽・画面内テキスト付き）"
     >
-      <source src="/renewal/philosophy.mp4" type="video/mp4" />
+      <source src="/philosophy.mp4" type="video/mp4" />
       <track
         kind="captions"
         src="/renewal/philosophy.vtt"

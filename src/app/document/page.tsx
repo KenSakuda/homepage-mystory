@@ -31,7 +31,6 @@ export default function DocumentPage() {
       <div className={styles.inner}>
         <header className={styles.titleBand}>
           <h1>MyStoryの会社紹介資料</h1>
-          <p>COMPANY INTRODUCTION</p>
         </header>
         <div className={styles.grid}>
           <section
@@ -46,7 +45,7 @@ export default function DocumentPage() {
                 {[4, 3, 2, 1].map((page) => (
                   <Image
                     key={page}
-                    src={`/renewal/document-page-${page}.png`}
+                    src={`/document-page-${page}.png`}
                     alt={
                       page === 1
                         ? "会社紹介資料の表紙：データから、人と事業の未来を設計する。"

@@ -493,7 +493,7 @@ export default async function Page() {
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroVisual}>
           <Image
-            src="/renewal/hero-organization.webp"
+            src="/hero-organization.webp"
             alt=""
             fill
             priority
@@ -686,8 +686,8 @@ export default async function Page() {
               </div>
               <div className={styles.photo}>
                 <Image
-                  src="/office.jpg"
-                  alt="オフィスのイメージ"
+                  src="/movie.png"
+                  alt="オンラインスクールのイメージ"
                   fill
                   sizes="(max-width: 850px) 100vw, 40vw"
                 />
@@ -820,11 +820,7 @@ export default async function Page() {
           <div className={styles.filmIntro}>
             <div>
               <p className={styles.eyebrow}>MyStoryの考え方</p>
-              <h2>
-                AI時代だからこそ、
-                <br />
-                分析の本質を問い直す。
-              </h2>
+              <h2>AI時代だからこそ、 分析の本質を問い直す。</h2>
             </div>
           </div>
           <ViewportVideo className={styles.film} />
