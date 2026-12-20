@@ -412,7 +412,7 @@ const training = [
 
 const cases = [
   {
-    field: "旅行・サービス業",
+    field: "ービス業",
     title: "欠損値を、機械的に埋めない。",
     challenge: "従業員データの欠損に、業務上の意味が含まれる可能性がある。",
     approach:
@@ -421,7 +421,7 @@ const cases = [
     href: "/analytics/people-analytics",
   },
   {
-    field: "IT・人材サービス業",
+    field: "SES事業者",
     title: "数値の定義から、生産性を捉え直す。",
     challenge:
       "稼働率・稼働単価・スキル情報をそのままモデル入力すると実態を誤解する可能性がある。",
@@ -431,7 +431,7 @@ const cases = [
     href: "/analytics/consulting",
   },
   {
-    field: "IT・人材サービス業",
+    field: "SES事業者",
     title: "退職理由を、施策に結びつく形で聞く。",
     challenge:
       "直接質問だけでは社会的望ましさや回答しづらさにより本音が見えにくい。",
@@ -502,7 +502,7 @@ export default async function Page() {
           />
           <div className={styles.heroShade} aria-hidden="true" />
           <div className={styles.heroContent}>
-            <h1 id="hero-title">データから 人と事業の未来を設計する。</h1>
+            <h1 id="hero-title">データから人と事業の未来を設計する。</h1>
             <p className={styles.heroLead}>
               経営戦略と人事制度をつなぎ、分析を意思決定と行動に変える。
             </p>
