@@ -1,0 +1,157 @@
+import { NextResponse } from "next/server";
+
+export const runtime = "nodejs";
+
+const fields = {
+  lastname: 80,
+  firstname: 80,
+  company: 180,
+  department: 120,
+  jobtitle: 120,
+  email: 254,
+  phone: 32,
+} as const;
+
+type Field = keyof typeof fields;
+const roles = new Set([
+  "経営者・役員",
+  "部長クラス",
+  "課長クラス",
+  "主任・係長クラス",
+  "一般社員",
+  "その他",
+]);
+const consentText =
+  "会社紹介資料の提供に必要な個人情報の取り扱いに同意します。";
+
+function failure(error: string, status: number) {
+  return NextResponse.json(
+    { error },
+    { status, headers: { "Cache-Control": "no-store" } },
+  );
+}
+
+export async function POST(request: Request) {
+  const requestOrigin = request.headers.get("origin");
+  const allowedOrigins = [
+    new URL(request.url).origin,
+    process.env.MYSTORY_DOCUMENT_ORIGIN,
+  ].filter(Boolean);
+  if (!requestOrigin || !allowedOrigins.includes(requestOrigin)) {
+    return failure("送信元を確認できませんでした。", 403);
+  }
+  if (!request.headers.get("content-type")?.includes("application/json")) {
+    return failure("送信形式が正しくありません。", 415);
+  }
+  if (Number(request.headers.get("content-length") ?? 0) > 8192) {
+    return failure("入力内容が長すぎます。", 413);
+  }
+
+  let data: Record<string, unknown>;
+  try {
+    const raw = await request.text();
+    if (raw.length > 8192) return failure("入力内容が長すぎます。", 413);
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return failure("送信内容が正しくありません。", 400);
+    }
+    data = parsed as Record<string, unknown>;
+  } catch {
+    return failure("送信内容が正しくありません。", 400);
+  }
+
+  // reCAPTCHAは使用せず、隠し項目とサーバー側の検証を行う。
+  if (data.website !== "")
+    return failure("送信内容を確認できませんでした。", 400);
+  if (data.consent !== true)
+    return failure("プライバシーポリシーへの同意が必要です。", 400);
+
+  const values = {} as Record<Field, string>;
+  for (const [name, limit] of Object.entries(fields) as [Field, number][]) {
+    const value = data[name];
+    if (typeof value !== "string" || !value.trim() || value.length > limit) {
+      return failure("必須項目をご確認ください。", 400);
+    }
+    values[name] = value.trim();
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) {
+    return failure("メールアドレスをご確認ください。", 400);
+  }
+  if (
+    !/^[0-9０-９+＋()（）\s.\-－ー]+$/.test(values.phone) ||
+    values.phone.replace(/[^0-9０-９]/g, "").length < 8 ||
+    !roles.has(values.jobtitle)
+  ) {
+    return failure("電話番号・役職をご確認ください。", 400);
+  }
+
+  // MyStoryの既存問い合わせフォームとは異なる専用HubSpotフォームを設定する。
+  const portalId = process.env.MYSTORY_DOCUMENT_HUBSPOT_PORTAL_ID;
+  const formId = process.env.MYSTORY_DOCUMENT_HUBSPOT_FORM_ID;
+  if (
+    !portalId ||
+    !/^\d+$/.test(portalId) ||
+    !formId ||
+    !/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i.test(formId)
+  ) {
+    return failure(
+      "現在、資料のお申し込みを受け付けられません。お問い合わせフォームをご利用ください。",
+      503,
+    );
+  }
+  const fieldNames: Record<Field, string> = {
+    lastname: "lastname",
+    firstname: "firstname",
+    company: "company",
+    department:
+      process.env.MYSTORY_DOCUMENT_HUBSPOT_DEPARTMENT_FIELD || "department",
+    jobtitle: process.env.MYSTORY_DOCUMENT_HUBSPOT_JOBTITLE_FIELD || "jobtitle",
+    email: "email",
+    phone: process.env.MYSTORY_DOCUMENT_HUBSPOT_PHONE_FIELD || "phone",
+  };
+
+  try {
+    const response = await fetch(
+      `https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${formId}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        cache: "no-store",
+        signal: AbortSignal.timeout(15000),
+        body: JSON.stringify({
+          fields: (Object.keys(fields) as Field[]).map((name) => ({
+            name: fieldNames[name],
+            value: values[name],
+          })),
+          context: {
+            pageUri: `${requestOrigin}/document`,
+            pageName: "MyStory 会社紹介資料",
+          },
+          legalConsentOptions: {
+            consent: { consentToProcess: true, text: consentText },
+          },
+        }),
+      },
+    );
+    if (!response.ok) {
+      // 入力された個人情報や外部サービスのエラー本文はログに出さない。
+      console.error(
+        "Document request: HubSpot submission failed",
+        response.status,
+      );
+      return failure(
+        "お申し込みを完了できませんでした。時間をおいてお試しください。",
+        502,
+      );
+    }
+    return NextResponse.json(
+      { ok: true },
+      { headers: { "Cache-Control": "no-store" } },
+    );
+  } catch {
+    return failure(
+      "通信エラーが発生しました。時間をおいてお試しください。",
+      502,
+    );
+  }
+}
